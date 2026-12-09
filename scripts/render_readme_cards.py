@@ -125,9 +125,9 @@ EXPECTED_CARDS = (
     "hero.svg",
     "heatmap.svg",
     "activity.svg",
-    "robotics.svg",
-    "ai.svg",
-    "honors.svg",
+    "coursework.svg",
+    "learning.svg",
+    "practice.svg",
     "title-coding-dark.svg",
     "title-coding-light.svg",
     "repo-dish-counter-apparatus.svg",
@@ -138,9 +138,9 @@ EXPECTED_CARDS = (
 REPOS = (
     (
         "dish-counter-apparatus",
-        "Edge-AI POS fusing YOLOv11 vision with load-cell telemetry & QRIS.",
+        "YOLOv11 food detection, load-cell weight & QRIS POS prototype.",
         "Python",
-        "Edge-AI",
+        "CV / IoT",
         BLAZE_RED,
     ),
     (
@@ -152,7 +152,7 @@ REPOS = (
     ),
     (
         "neetcode-gpt",
-        "GPT built from scratch in PyTorch: attention, Transformers & RMSNorm.",
+        "GPT built from scratch in PyTorch from NeetCode ML exercises.",
         "Python",
         "PyTorch",
         AMBER_REPO,
@@ -418,8 +418,8 @@ def render_hero(data: dict[str, Any], out_dir: str | Path, static: bool = False)
     )
 
     tagline = [
-        "Autonomous robotics, ROS 2 bipedal kinematics & C++ deep learning",
-        "at Universitas Gadjah Mada — 1st Place Global HVAC 2026 Japan.",
+        "Computer Science student at Universitas Gadjah Mada.",
+        "Learning ML, computer vision, systems, and software engineering.",
     ]
 
     body = f"""
@@ -430,8 +430,8 @@ def render_hero(data: dict[str, Any], out_dir: str | Path, static: bool = False)
 {corner_stitches(W, h)}
 <g class="f" {d(0)}>
   {cross_stitch_mark(44, 37, 8, BLAZE_RED, stroke_width=2.0, cls="live")}
-  <text x="62" y="45" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{INK_MUTED}">ROBOTICS SOFTWARE &amp; AI ENGINEER // UGM</text>
-  <text x="{W - 44}" y="45" text-anchor="end" font-family="{MONO}" font-size="11.5" letter-spacing="0.8" fill="{INK_MUTED}">YOGYAKARTA, ID  &#183;  <tspan fill="{BLAZE_TEXT}">{total:,}</tspan> COMMITS / YR</text>
+  <text x="62" y="45" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{INK_MUTED}">COMPUTER SCIENCE STUDENT // UGM</text>
+  <text x="{W - 44}" y="45" text-anchor="end" font-family="{MONO}" font-size="11.5" letter-spacing="0.8" fill="{INK_MUTED}">YOGYAKARTA, ID  &#183;  <tspan fill="{BLAZE_TEXT}">{total:,}</tspan> CONTRIBUTIONS / YR</text>
 </g>
 <text class="r" {d(0.15)} x="42" y="138" font-family="{DISP}" font-weight="800" font-size="78" letter-spacing="-2.2" fill="{SOOT_DARK}">Mahardika</text>
 <text class="r" {d(0.30)} x="42" y="214" font-family="{DISP}" font-weight="800" font-size="78" letter-spacing="-2.2" fill="{name_fill}">Ramadhana</text>
@@ -444,7 +444,7 @@ def render_hero(data: dict[str, Any], out_dir: str | Path, static: bool = False)
 <g class="f" {d(0.72)}>
   <text x="44" y="306" font-family="{MONO}" font-size="12.5" fill="{SOOT_DARK}">mahardikaramadhana.vercel.app</text>
   <text class="nu" x="268" y="306" font-family="{MONO}" font-size="13" fill="{BLAZE_RED}">&#8599;</text>
-  <text x="{W - 44}" y="306" text-anchor="end" font-family="{MONO}" font-size="11.5" letter-spacing="0.8" fill="{INK_MUTED}">ROS 2 &#183; C++17 &#183; PYTORCH &#183; TYPESCRIPT</text>
+  <text x="{W - 44}" y="306" text-anchor="end" font-family="{MONO}" font-size="11.5" letter-spacing="0.8" fill="{INK_MUTED}">PYTHON &#183; C++ &#183; TYPESCRIPT &#183; PYTORCH</text>
 </g>
 """
     return write_card(
@@ -455,7 +455,7 @@ def render_hero(data: dict[str, Any], out_dir: str | Path, static: bool = False)
             h,
             body,
             ["disp-800", "sans-400", "mono-400"],
-            "Mahardika Ramadhana — Robotics Software & AI Engineer at Universitas Gadjah Mada.",
+            "Mahardika Ramadhana — Computer Science student at Universitas Gadjah Mada.",
             static=static,
         ),
     )
@@ -645,12 +645,12 @@ def count_up(
     frames: int = 18,
 ) -> str:
     """Animate numeric counter using SMIL <set> frames (or render final frame when static=True)."""
+    tail = f" {escape(word)}" if word else ""
     m = re.match(r"([\d.]+)(.*)", num)
     if not m:
-        return f'<text x="{x}" y="{y}" {attrs}>{escape(num)} {escape(word)}</text>'
+        return f'<text x="{x}" y="{y}" {attrs}>{escape(num)}{tail}</text>'
     val, suf = float(m.group(1)), m.group(2)
     dec = len(m.group(1).split(".")[1]) if "." in m.group(1) else 0
-    tail = f" {escape(word)}"
     if static:
         return f'<text x="{x}" y="{y}" {attrs}>{escape(num)}{tail}</text>'
 
@@ -724,6 +724,7 @@ def render_tile(
   {blurb_svg}
 </g>
 """
+    headline = f"{num} {word}".strip()
     return write_card(
         out_dir,
         f"{name}.svg",
@@ -732,7 +733,7 @@ def render_tile(
             TILE_H,
             body,
             ["disp-800", "sans-400", "mono-400"],
-            f"{label}: {num} {word}. {blurb}",
+            f"{label}: {headline}. {blurb}",
             static=static,
             left=4 * pos,
             right=8 - 4 * pos,
@@ -851,13 +852,13 @@ def render_all(
         render_activity(data, out_dir, static=static),
         render_tile(
             out_dir,
-            "robotics",
-            "ROBOTICS",
+            "coursework",
+            "COURSEWORK",
             BLAZE_TILE,
             ON_DARK,
-            "3",
-            "podiums",
-            "HVAC 2026 Japan (1st Athletics, 3rd Sprint & Dance) & ROS 2 GMRT Fukuro.",
+            "93",
+            "credits",
+            "UGM Computer Science: algorithms, OS, networks, AI & discrete math.",
             3.10,
             0,
             static=static,
@@ -865,13 +866,13 @@ def render_all(
         ),
         render_tile(
             out_dir,
-            "ai",
-            "AI & ML",
+            "learning",
+            "LEARNING NOW",
             SMOKE_MID,
             ON_DARK,
-            "10K+",
-            "runs",
-            "UGM neural research, custom C++ engines, YOLOv11 edge-AI & RL systems.",
+            "3",
+            "tracks",
+            "Machine learning & vision, cybersecurity, and software engineering.",
             3.35,
             1,
             static=static,
@@ -879,20 +880,20 @@ def render_all(
         ),
         render_tile(
             out_dir,
-            "honors",
-            "HONORS",
+            "practice",
+            "IN PRACTICE",
             WALNUT,
             ON_DARK,
-            "5",
-            "titles",
-            "HVAC 2026 Japan 1st, OSN Informatics & Math 1st, 2x UGM Chess Champ.",
+            "Step by step",
+            "",
+            "Reinforcing theory with PyTorch exercises, NeetCode, and side projects.",
             3.60,
             2,
             static=static,
             accent=FLAME_CREAM,
         ),
-        render_section_title(out_dir, "Featured", "repositories", "dark", static=static),
-        render_section_title(out_dir, "Featured", "repositories", "light", static=static),
+        render_section_title(out_dir, "Learning", "projects", "dark", static=static),
+        render_section_title(out_dir, "Learning", "projects", "light", static=static),
     ]
 
     for idx, (name, desc, lang, tag, color) in enumerate(REPOS):

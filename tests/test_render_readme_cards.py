@@ -47,7 +47,7 @@ def make_sample_data(all_zero: bool = False) -> dict:
 
 
 def test_wrap_preserves_words_and_respects_limit():
-    text = "Autonomous robotics, ROS 2 bipedal kinematics & C++ deep learning"
+    text = "Learning ML, computer vision, systems, and software engineering."
     lines = wrap(text, 24)
     assert len(lines) >= 2
     assert all(len(line) <= 24 for line in lines)
@@ -55,7 +55,7 @@ def test_wrap_preserves_words_and_respects_limit():
 
 
 def test_count_up_animated_and_static():
-    for target, word in [("3", "podiums"), ("10K+", "runs"), ("5", "titles")]:
+    for target, word in [("93", "credits"), ("3", "tracks")]:
         anim = count_up(target, word, 22, 112, 'font-size="44"', begin=3.55, static=False)
         assert anim.count("<text ") == 19
         assert "<set attributeName=\"opacity\" to=\"1\"" in anim
@@ -66,6 +66,11 @@ def test_count_up_animated_and_static():
         assert st.count("<text ") == 1
         assert "<set " not in st
         assert f">{target} " in st
+
+    non_numeric = count_up("Step by step", "", 22, 112, 'font-size="38"', begin=3.60, static=False)
+    assert non_numeric.count("<text ") == 1
+    assert "<set " not in non_numeric
+    assert ">Step by step</text>" in non_numeric
 
 
 def test_level_for_thresholds():
@@ -95,6 +100,19 @@ def test_render_all_animated_valid_xml_and_sandbox_safe(tmp_path: Path):
     assert data == snapshot
     assert sorted(p.name for p in written) == sorted(EXPECTED_CARDS)
 
+    forbidden_claims = (
+        "hvac",
+        "podium",
+        "10k+",
+        "honors",
+        "titles",
+        "bipedal",
+        "fukuro",
+        "chess",
+        "osn",
+        "neural research",
+        "robotics software",
+    )
     for svg_path in written:
         content = svg_path.read_text(encoding="utf-8")
         root = ET.fromstring(content)
@@ -105,9 +123,12 @@ def test_render_all_animated_valid_xml_and_sandbox_safe(tmp_path: Path):
         assert "<script" not in content.lower()
         assert "<foreignobject" not in content.lower()
         assert not re.search(r"url\(\s*['\"]?https?://", content, re.I)
+        searchable = re.sub(r"data:font/woff;base64,[A-Za-z0-9+/=]+", "", content).lower()
+        for claim in forbidden_claims:
+            assert claim not in searchable, f"found {claim!r} in {svg_path.name}"
 
-    robotics_svg = (tmp_path / "robotics.svg").read_text(encoding="utf-8")
-    assert '<set attributeName="opacity"' in robotics_svg
+    coursework_svg = (tmp_path / "coursework.svg").read_text(encoding="utf-8")
+    assert '<set attributeName="opacity"' in coursework_svg
     hero_svg = (tmp_path / "hero.svg").read_text(encoding="utf-8")
     assert "<animateTransform" in hero_svg
     repo_svg = (tmp_path / "repo-dish-counter-apparatus.svg").read_text(encoding="utf-8")
@@ -185,9 +206,9 @@ def test_cross_stitch_ember_theme_tokens_and_motifs(tmp_path: Path):
         assert hex_color in heatmap_svg
 
     expected_tiles = {
-        "robotics.svg": "#b83217",
-        "ai.svg": "#252219",
-        "honors.svg": "#6e3d21",
+        "coursework.svg": "#b83217",
+        "learning.svg": "#252219",
+        "practice.svg": "#6e3d21",
     }
     for tile_name, bg_hex in expected_tiles.items():
         tile_svg = (tmp_path / tile_name).read_text(encoding="utf-8")
