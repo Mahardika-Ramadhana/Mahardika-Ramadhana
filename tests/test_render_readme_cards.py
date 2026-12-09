@@ -129,7 +129,7 @@ def test_render_all_animated_valid_xml_and_sandbox_safe(tmp_path: Path):
 
     coursework_svg = (tmp_path / "coursework.svg").read_text(encoding="utf-8")
     assert '<set attributeName="opacity"' in coursework_svg
-    hero_svg = (tmp_path / "hero.svg").read_text(encoding="utf-8")
+    hero_svg = (tmp_path / "profile-hero.svg").read_text(encoding="utf-8")
     assert "<animateTransform" in hero_svg
     repo_svg = (tmp_path / "repo-dish-counter-apparatus.svg").read_text(encoding="utf-8")
     assert "★ 4" in repo_svg
@@ -183,7 +183,7 @@ def test_cross_stitch_ember_theme_tokens_and_motifs(tmp_path: Path):
         assert ".flk1,.flk2,.smk1,.smk2" in content
 
     for linen_card in (
-        "hero.svg",
+        "profile-hero.svg",
         "heatmap.svg",
         "activity.svg",
         "repo-dish-counter-apparatus.svg",
@@ -195,7 +195,7 @@ def test_cross_stitch_ember_theme_tokens_and_motifs(tmp_path: Path):
         assert "#e5d9c2" in content
         assert "<pattern" in content
 
-    hero_svg = (tmp_path / "hero.svg").read_text(encoding="utf-8")
+    hero_svg = (tmp_path / "profile-hero.svg").read_text(encoding="utf-8")
     assert 'class="flk1"' in hero_svg
     assert 'class="smk1"' in hero_svg
 
@@ -217,6 +217,6 @@ def test_cross_stitch_ember_theme_tokens_and_motifs(tmp_path: Path):
 
     static_dir = tmp_path / "static"
     render_all(data, out_dir=static_dir, static=True, stars={})
-    static_hero = (static_dir / "hero.svg").read_text(encoding="utf-8")
+    static_hero = (static_dir / "profile-hero.svg").read_text(encoding="utf-8")
     assert ".flk1,.flk2,.smk1,.smk2{animation:none!important" in static_hero
     assert "animation:none!important" in static_hero

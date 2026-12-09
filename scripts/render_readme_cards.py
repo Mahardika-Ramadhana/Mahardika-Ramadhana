@@ -122,14 +122,14 @@ FONT_FILES = {
 }
 
 EXPECTED_CARDS = (
-    "hero.svg",
+    "profile-hero.svg",
     "heatmap.svg",
     "activity.svg",
     "coursework.svg",
     "learning.svg",
     "practice.svg",
-    "title-coding-dark.svg",
-    "title-coding-light.svg",
+    "title-projects-dark.svg",
+    "title-projects-light.svg",
     "repo-dish-counter-apparatus.svg",
     "repo-mlaku-mulu.svg",
     "repo-neetcode-gpt.svg",
@@ -449,7 +449,7 @@ def render_hero(data: dict[str, Any], out_dir: str | Path, static: bool = False)
 """
     return write_card(
         out_dir,
-        "hero.svg",
+        "profile-hero.svg",
         svg(
             W,
             h,
@@ -758,7 +758,7 @@ def render_section_title(
     )
     return write_card(
         out_dir,
-        f"title-coding-{theme}.svg",
+        f"title-projects-{theme}.svg",
         svg(
             W,
             58,
